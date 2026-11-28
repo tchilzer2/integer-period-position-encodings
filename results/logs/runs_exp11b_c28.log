@@ -1,0 +1,11 @@
+[1/10] gated_copy_off randclock_alibi seed3 rc=0 (168s elapsed)
+[2/10] gated_copy_off randclock_alibi seed1 rc=0 (171s elapsed)
+[3/10] gated_copy_off randclock_alibi seed0 rc=0 (171s elapsed)
+[4/10] gated_copy_off randclock_alibi seed2 rc=0 (172s elapsed)
+[5/10] gated_copy_off randclock_alibi seed4 rc=0 (172s elapsed)
+[6/10] gated_copy_off smoothclock_alibi seed0 rc=0 (339s elapsed)
+[7/10] gated_copy_off smoothclock_alibi seed1 rc=0 (342s elapsed)
+[8/10] gated_copy_off smoothclock_alibi seed2 rc=0 (342s elapsed)
+[9/10] gated_copy_off smoothclock_alibi seed3 rc=0 (342s elapsed)
+[10/10] gated_copy_off smoothclock_alibi seed4 rc=0 (343s elapsed)
+merged 40 rows into results_exp11b_c28.csv; failed jobs: 0; total 343s

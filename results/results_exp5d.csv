@@ -1,0 +1,61 @@
+task,pe,seed,steps,offset_max,periods,train_len,test_len,acc_all,acc_beyond,train_loss,params,seconds,device
+periodic_copy_coprime,clock7,0,500,108,6 18 108 16 28 96 378,64,64,0.7723,,0.4953,106506,10.0,cpu
+periodic_copy_coprime,clock7,0,500,108,6 18 108 16 28 96 378,64,128,0.825,0.8623,0.4953,106506,10.0,cpu
+periodic_copy_coprime,clock7,0,500,108,6 18 108 16 28 96 378,64,256,0.7329,0.7212,0.4953,106506,10.0,cpu
+periodic_copy_coprime,clock7,1,500,108,6 18 108 16 28 96 378,64,64,0.781,,0.4277,106506,10.0,cpu
+periodic_copy_coprime,clock7,1,500,108,6 18 108 16 28 96 378,64,128,0.845,0.8899,0.4277,106506,10.0,cpu
+periodic_copy_coprime,clock7,1,500,108,6 18 108 16 28 96 378,64,256,0.7324,0.7198,0.4277,106506,10.0,cpu
+periodic_copy_coprime,clock7,2,500,108,6 18 108 16 28 96 378,64,64,0.8181,,0.4377,106506,9.6,cpu
+periodic_copy_coprime,clock7,2,500,108,6 18 108 16 28 96 378,64,128,0.8526,0.884,0.4377,106506,9.6,cpu
+periodic_copy_coprime,clock7,2,500,108,6 18 108 16 28 96 378,64,256,0.7292,0.7078,0.4377,106506,9.6,cpu
+periodic_copy_coprime,clock7,3,500,108,6 18 108 16 28 96 378,64,64,0.8121,,0.4015,106506,10.4,cpu
+periodic_copy_coprime,clock7,3,500,108,6 18 108 16 28 96 378,64,128,0.8551,0.8873,0.4015,106506,10.4,cpu
+periodic_copy_coprime,clock7,3,500,108,6 18 108 16 28 96 378,64,256,0.758,0.7409,0.4015,106506,10.4,cpu
+periodic_copy_coprime,clock7,4,500,108,6 18 108 16 28 96 378,64,64,0.7085,,0.4268,106506,9.9,cpu
+periodic_copy_coprime,clock7,4,500,108,6 18 108 16 28 96 378,64,128,0.8067,0.8895,0.4268,106506,9.9,cpu
+periodic_copy_coprime,clock7,4,500,108,6 18 108 16 28 96 378,64,256,0.7133,0.7167,0.4268,106506,9.9,cpu
+periodic_copy_coprime,node7_bits,0,500,108,,64,64,0.5334,,1.333,106954,10.1,cpu
+periodic_copy_coprime,node7_bits,0,500,108,,64,128,0.5039,0.4772,1.333,106954,10.1,cpu
+periodic_copy_coprime,node7_bits,0,500,108,,64,256,0.4711,0.4525,1.333,106954,10.1,cpu
+periodic_copy_coprime,node7_bits,1,500,108,,64,64,0.5424,,1.3626,106954,10.1,cpu
+periodic_copy_coprime,node7_bits,1,500,108,,64,128,0.526,0.5019,1.3626,106954,10.1,cpu
+periodic_copy_coprime,node7_bits,1,500,108,,64,256,0.472,0.4543,1.3626,106954,10.1,cpu
+periodic_copy_coprime,node7_bits,2,500,108,,64,64,0.5501,,1.4124,106954,10.0,cpu
+periodic_copy_coprime,node7_bits,2,500,108,,64,128,0.5164,0.4886,1.4124,106954,10.0,cpu
+periodic_copy_coprime,node7_bits,2,500,108,,64,256,0.4779,0.459,1.4124,106954,10.0,cpu
+periodic_copy_coprime,node7_bits,3,500,108,,64,64,0.5425,,1.3816,106954,10.2,cpu
+periodic_copy_coprime,node7_bits,3,500,108,,64,128,0.5174,0.4918,1.3816,106954,10.2,cpu
+periodic_copy_coprime,node7_bits,3,500,108,,64,256,0.4741,0.4545,1.3816,106954,10.2,cpu
+periodic_copy_coprime,node7_bits,4,500,108,,64,64,0.5408,,1.3925,106954,10.0,cpu
+periodic_copy_coprime,node7_bits,4,500,108,,64,128,0.5126,0.4854,1.3925,106954,10.0,cpu
+periodic_copy_coprime,node7_bits,4,500,108,,64,256,0.4676,0.447,1.3925,106954,10.0,cpu
+periodic_copy_coprime,node7_both,0,500,108,6 18 108 16 28 96 378,64,64,0.6736,,0.7175,107850,10.2,cpu
+periodic_copy_coprime,node7_both,0,500,108,6 18 108 16 28 96 378,64,128,0.7463,0.8022,0.7175,107850,10.2,cpu
+periodic_copy_coprime,node7_both,0,500,108,6 18 108 16 28 96 378,64,256,0.6519,0.6453,0.7175,107850,10.2,cpu
+periodic_copy_coprime,node7_both,1,500,108,6 18 108 16 28 96 378,64,64,0.6769,,0.6344,107850,10.3,cpu
+periodic_copy_coprime,node7_both,1,500,108,6 18 108 16 28 96 378,64,128,0.7759,0.8462,0.6344,107850,10.3,cpu
+periodic_copy_coprime,node7_both,1,500,108,6 18 108 16 28 96 378,64,256,0.6868,0.6897,0.6344,107850,10.3,cpu
+periodic_copy_coprime,node7_both,2,500,108,6 18 108 16 28 96 378,64,64,0.7078,,0.5423,107850,10.4,cpu
+periodic_copy_coprime,node7_both,2,500,108,6 18 108 16 28 96 378,64,128,0.7879,0.8601,0.5423,107850,10.4,cpu
+periodic_copy_coprime,node7_both,2,500,108,6 18 108 16 28 96 378,64,256,0.6997,0.6991,0.5423,107850,10.4,cpu
+periodic_copy_coprime,node7_both,3,500,108,6 18 108 16 28 96 378,64,64,0.7614,,0.4739,107850,10.3,cpu
+periodic_copy_coprime,node7_both,3,500,108,6 18 108 16 28 96 378,64,128,0.8292,0.8788,0.4739,107850,10.3,cpu
+periodic_copy_coprime,node7_both,3,500,108,6 18 108 16 28 96 378,64,256,0.7149,0.7039,0.4739,107850,10.3,cpu
+periodic_copy_coprime,node7_both,4,500,108,6 18 108 16 28 96 378,64,64,0.7796,,0.401,107850,10.3,cpu
+periodic_copy_coprime,node7_both,4,500,108,6 18 108 16 28 96 378,64,128,0.8394,0.89,0.401,107850,10.3,cpu
+periodic_copy_coprime,node7_both,4,500,108,6 18 108 16 28 96 378,64,256,0.7225,0.7089,0.401,107850,10.3,cpu
+periodic_copy_coprime,sinusoidal,0,500,108,,64,64,0.8472,,0.403,101386,9.6,cpu
+periodic_copy_coprime,sinusoidal,0,500,108,,64,128,0.8769,0.8994,0.403,101386,9.6,cpu
+periodic_copy_coprime,sinusoidal,0,500,108,,64,256,0.7473,0.7204,0.403,101386,9.6,cpu
+periodic_copy_coprime,sinusoidal,1,500,108,,64,64,0.8353,,0.495,101386,9.4,cpu
+periodic_copy_coprime,sinusoidal,1,500,108,,64,128,0.8654,0.8883,0.495,101386,9.4,cpu
+periodic_copy_coprime,sinusoidal,1,500,108,,64,256,0.7281,0.7001,0.495,101386,9.4,cpu
+periodic_copy_coprime,sinusoidal,2,500,108,,64,64,0.8091,,0.5603,101386,9.4,cpu
+periodic_copy_coprime,sinusoidal,2,500,108,,64,128,0.8353,0.8555,0.5603,101386,9.4,cpu
+periodic_copy_coprime,sinusoidal,2,500,108,,64,256,0.6929,0.6636,0.5603,101386,9.4,cpu
+periodic_copy_coprime,sinusoidal,3,500,108,,64,64,0.8434,,0.4318,101386,9.6,cpu
+periodic_copy_coprime,sinusoidal,3,500,108,,64,128,0.8758,0.8971,0.4318,101386,9.6,cpu
+periodic_copy_coprime,sinusoidal,3,500,108,,64,256,0.7472,0.7204,0.4318,101386,9.6,cpu
+periodic_copy_coprime,sinusoidal,4,500,108,,64,64,0.8648,,0.3824,101386,10.6,cpu
+periodic_copy_coprime,sinusoidal,4,500,108,,64,128,0.9028,0.9295,0.3824,101386,10.6,cpu
+periodic_copy_coprime,sinusoidal,4,500,108,,64,256,0.7581,0.7311,0.3824,101386,10.6,cpu
