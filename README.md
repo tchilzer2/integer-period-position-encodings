@@ -67,7 +67,8 @@ pre-registered explanation for which cycles work predicted the wrong pattern, so
 - `preregistration/`: the prediction files, dated. Experiments 2–10 (`predictions_N_template.md`) were planned with
   Claude Sonnet. Experiments 11–13 (`predictions_11_12_13.md`) were planned with Claude Opus; its addenda A and B
   were written after partial results and say exactly what had been seen.
-- `results/`: every raw CSV (one row per task × encoding × seed × test length) and the run logs.
+- `results/`: every raw CSV (experiments 11–13 are also on Hugging Face as
+  [LightSoldier7/integer-period-pe-benchmarks](https://huggingface.co/datasets/LightSoldier7/integer-period-pe-benchmarks)) (one row per task × encoding × seed × test length) and the run logs.
 - `code/`: everything needed to rerun. `code/history/`: earlier versions of the scripts, recovered and kept
   because some earlier CSVs were produced by them.
 - `earlier/`: the first two result printouts and the original instructions, kept as they were.
