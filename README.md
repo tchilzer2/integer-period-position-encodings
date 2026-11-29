@@ -63,6 +63,13 @@ pre-registered explanation for which cycles work predicted the wrong pattern, so
   training length, below ALiBi's .41 (experiment 9). Every gain above needed random start offsets
   (Ruoss et al. 2023).
 
+## Help wanted: the test this needs next
+
+The decisive next step is a GPU test in a real language model (25-125M parameters, long-document text), which
+the author can't run. The full protocol, variants and the expectation written in advance are in
+**[OPEN_EXPERIMENTS.md](OPEN_EXPERIMENTS.md)**, together with three smaller open problems that run on a laptop.
+Results are welcome in either direction and will be credited here.
+
 ## Full record
 
 - paper/integer-period-position-encodings.pdf: a 4-page write-up of the results (source: paper/paper.html).
@@ -79,17 +86,13 @@ pre-registered explanation for which cycles work predicted the wrong pattern, so
 
 ## Reproduce
 
-Python 3 with PyTorch (CPU is enough). From `code/`:
+Every published table can be regenerated on an ordinary CPU. **[REPRODUCE.md](REPRODUCE.md)** has the
+environment, the exact command for each experiment, run counts and run times. In short, from `code/`:
 
 ```
-python pe_exp13.py --task mod_mul --pe dlog10_clock --seeds 5 --steps 6000 --frac 0.3 --out r13.csv
-python pe_exp12.py --task periodic_copy_coprime --pe rope_prime --seeds 5 --steps 2000 --out r12.csv
-python pe_exp11.py --task gated_copy_off --pe clock_lap --seeds 5 --steps 2000 --offset-max 108 --out r11.csv
-python summarize_v2.py r11.csv r12.csv r13.csv
+python run_parallel.py --script pe_exp13.py --tasks mod_mul,mod_add --pes learned,value_clock,dlog10_clock,dlog6_clock,perm_clock --seeds 5 --out results_exp13_frac30.csv -- --steps 6000 --frac 0.3
+python summarize_v2.py results_exp13_frac30.csv
 ```
-
-`run_parallel.py` runs a full grid in parallel and resumes if stopped. The exact grids are in
-`run_queue_12_13.ps1` and `run_queue_resume.ps1`. A 2,000-step run takes about 1–3 minutes on one desktop CPU core pair.
 
 ## Setup common to the sequence experiments
 
