@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these benchmarks or code, please cite them as below."
+title: "Integer-period position encodings: pre-registered small-scale benchmarks"
+type: software
+authors:
+  - family-names: Chilzer
+    given-names: Thomas Michael
+    name-suffix: Jr.
+    email: tchilzer2@gmail.com
+date-released: 2026-11-28
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/tchilzer2/integer-period-position-encodings"
+keywords:
+  - positional encoding
+  - length generalization
+  - rotary position embedding
+  - ALiBi
+  - modular arithmetic
+  - discrete logarithm
+  - pre-registration
+abstract: >-
+  Pre-registered benchmarks of integer-period positional encodings in small transformers: integer-period
+  input clocks with a lap-count distance bias, integer rotary wavelengths compared with RoPE and Resonance RoPE,
+  and primitive-root orbit (discrete-log) embeddings for modular multiplication. Every cell is reported,
+  including failed predictions.

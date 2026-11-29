@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Integer-Period Position Encodings: Pre-Registered Small-Scale Benchmarks</title>
+<style>
+  @page { size: Letter; margin: 0.9in 0.9in 0.9in 0.9in; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.38; color: #000; max-width: 7in; margin: 0 auto; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 6pt; line-height: 1.2; }
+  .author { text-align: center; margin-bottom: 2pt; }
+  .meta { text-align: center; font-size: 9pt; color: #333; margin-bottom: 14pt; }
+  .abstract { margin: 0 0.4in 12pt; font-size: 9.8pt; }
+  .abstract b { display: block; text-align: center; margin-bottom: 3pt; }
+  h2 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+  h3 { font-size: 10.5pt; margin: 10pt 0 3pt; font-style: italic; font-weight: normal; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  table { border-collapse: collapse; margin: 6pt auto 4pt; font-size: 9pt; }
+  th, td { padding: 2pt 6pt; text-align: center; }
+  thead th { border-top: 1.2pt solid #000; border-bottom: 0.6pt solid #000; }
+  tbody tr:last-child td { border-bottom: 1.2pt solid #000; }
+  td:first-child, th:first-child { text-align: left; }
+  .cap { font-size: 9pt; margin: 0 0.2in 10pt; text-align: justify; }
+  .best { font-weight: bold; }
+  ol.refs { font-size: 9pt; padding-left: 18pt; }
+  ol.refs li { margin-bottom: 2pt; }
+  code { font-family: Consolas, monospace; font-size: 9pt; }
+  ul { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+
+<h1>Integer-Period Position Encodings:<br>Pre-Registered Small-Scale Benchmarks</h1>
+<div class="author">Thomas Michael Chilzer Jr.</div>
+<div class="meta">Independent researcher · tchilzer2@gmail.com · November 2026<br>
+Code, raw results and pre-registration: github.com/tchilzer2/integer-period-position-encodings</div>
+
+<div class="abstract"><b>Abstract</b>
+We test three ways of building integer-period structure from elementary number theory into small transformers.
+The structures are periodic signals with integer periods, composed as the Chinese remainder theorem composes
+residues, and the orbit of a primitive root modulo a prime. All 23 hypotheses for the final round were written
+before the corresponding runs, under a fixed decision rule, and every result is reported, including the 9
+predictions that failed. (1) Embedding residues mod 109 by their position in the orbit of a primitive root (the
+discrete logarithm; for base 10, the position in the decimal expansion of 1/109) lets an MLP trained on 30% of all
+pairs reach .91 test accuracy on multiplication, against .02 for a learned embedding and .00 for a same-format
+random-bijection control. The pattern reverses exactly for addition. (2) Rotary position embeddings with six short
+integer wavelengths plus two unrotated pairs extrapolate further than standard RoPE and Resonance RoPE at 16× the
+training length on synthetic copy tasks. Other integer wavelength sets do about as well, ALiBi still solves these
+tasks outright, and on character-level text NoPE beats every rotary variant far from the training length.
+(3) Integer-period input clocks combined with a "lap-count" distance bias in attention keep .91 accuracy at 8× the
+training length on a phase-gated copy task that ALiBi alone cannot fit (.43). This holds for two of three gating
+cycles tested and fails for the third. All models are tiny (about 100k parameters) and CPU-trained, so these are
+small-scale observations, not claims about large language models.</div>
+
+<h2>1&nbsp;&nbsp;Motivation</h2>
+<p>Let p be a prime for which 10 is a primitive root (a full-reptend prime). The remainders of the long division of
+1/p, r(t) = 10<sup>t</sup> mod p, visit every nonzero residue exactly once per period p&minus;1. Two facts from this
+setting suggest transformer experiments. First, phase constraints with integer periods combine exactly under the
+generalized Chinese remainder theorem, so a small set of integer clocks determines position modulo their least
+common multiple. Second, the orbit index t is a coordinate in which multiplication modulo p becomes addition modulo
+p&minus;1. The companion manuscript develops the number theory (github.com/tchilzer2/full-reptend-node-constraints).
+Here we only ask whether these structures help small transformers, and where they don't.</p>
+
+<h2>2&nbsp;&nbsp;Protocol</h2>
+<p><b>Sequence models.</b> Decoder-only transformer, 2 layers, 4 heads, d = 64 (head size 16), vocabulary 10, AdamW,
+2,000 steps, trained on length-64 sequences and evaluated at lengths 64&ndash;1024. Accuracy is reported only on
+positions beyond 64. <b>Seeds and decision rule.</b> Five seeds per cell (three for text). Fixed in advance:
+a difference counts only if it exceeds the larger of the two standard deviations across seeds.
+<b>Pre-registration.</b> Predictions were written to dated files before code or runs existed. Two later addenda
+were written after partial results and say exactly what had been seen. All predictions were written by an AI
+assistant at the author's request (Section 8). Experiments 1&ndash;10 (earlier, same setup) are in the repository.
+<b>Integer period set.</b> 6, 16, 18, 28, 60, 108 (joint period 15,120), derived from the plane periods of the
+companion work. Controls use six random integers in 5&ndash;120 or six random divisors of 15,120, redrawn per seed.</p>
+
+<h2>3&nbsp;&nbsp;Result 1: the primitive-root orbit coordinate for modular multiplication</h2>
+<p>Inputs a, b are residues mod 109; the label is a·b mod 109 (a, b in 1&ndash;108) or a+b mod 109. Each residue is
+encoded by one of five 17-dimensional features followed by a learned linear map: a learned table, a value clock
+sin/cos(2πka/p), an orbit clock sin/cos(2πkt/(p&minus;1)) with g<sup>t</sup> ≡ a for g = 10 or g = 6, or the same
+orbit format with t replaced by a random bijection (k = 1..8). The two embeddings are concatenated and fed to a
+256-unit MLP trained full-batch (AdamW, weight decay 1.0, 6,000 steps) on a fixed fraction of all pairs.</p>
+<table>
+<thead><tr><th>test accuracy, unseen pairs</th><th>learned</th><th>value clock</th><th>orbit, g = 10</th><th>orbit, g = 6</th><th>random bijection</th></tr></thead>
+<tbody>
+<tr><td>a·b, 30% trained</td><td>.024±.011</td><td>.003±.001</td><td class="best">.905±.037</td><td class="best">.934±.017</td><td>.004±.000</td></tr>
+<tr><td>a+b, 30% trained</td><td>.005±.002</td><td class="best">.856±.042</td><td>.004±.000</td><td>.004±.000</td><td>.004±.000</td></tr>
+<tr><td>a·b, 10% trained</td><td>.000±.000</td><td>.004±.001</td><td class="best">.189±.005</td><td class="best">.188±.006</td><td>.006±.001</td></tr>
+<tr><td>a+b, 10% trained</td><td>.000±.000</td><td class="best">.185±.002</td><td>.005±.000</td><td>.004±.000</td><td>.005±.001</td></tr>
+</tbody></table>
+<div class="cap">Table 1. Mean ± std over 5 seeds. Every run fits its training set (train accuracy 1.000).</div>
+<p>The coordinate that linearizes the operation is the one that generalizes. The same-format control fails, so the
+effect is algebraic rather than a property of the feature format. Bases 10 and 6 are not separated: any generator
+works, and base 10 is not special to the network. The pre-registered speed predictions (reaching .99 accuracy)
+failed because no run reached .99 within budget, and the learned baseline did not grok in 6,000 steps. The
+supported claim is earlier generalization, not impossibility. Networks are known to discover Fourier or group
+representations for these tasks on their own [5, 6, 7]. The contribution here is a controlled demonstration of
+supplying the orbit coordinate directly.</p>
+
+<h2>4&nbsp;&nbsp;Result 2: integer rotary wavelengths</h2>
+<p>Each head's 8 rotary pairs use wavelengths from one of: standard RoPE (base 10000) [1]; Resonance RoPE, the
+standard wavelengths rounded to integers [2]; six geometric wavelengths 4&ndash;256, non-integer or rounded; the
+integer period set; six random divisors of 15,120; or six random integers. Six-wavelength variants leave two pairs
+unrotated [3]. Tasks: periodic_copy (continue a random pattern of period 3, 5, 7 or 11) and
+periodic_copy_coprime (the same with periods 11, 13, 17 or 19, none of which divides any clock period).</p>
+<table>
+<thead><tr><th>accuracy at 1024 (16×)</th><th>RoPE</th><th>Resonance</th><th>geo6</th><th>geo6 int</th><th>integer set</th><th>divisors of 15,120</th><th>random int</th></tr></thead>
+<tbody>
+<tr><td>periodic_copy</td><td>.526±.028</td><td>.474±.057</td><td>.547±.076</td><td>.477±.066</td><td>.598±.016</td><td>.637±.145</td><td>.673±.145</td></tr>
+<tr><td>periodic_copy_coprime</td><td>.525±.045</td><td>.501±.045</td><td>.538±.095</td><td>.614±.053</td><td>.635±.077</td><td>.595±.145</td><td>.470±.190</td></tr>
+</tbody></table>
+<div class="cap">Table 2. Five seeds. The integer set beats RoPE and Resonance RoPE on both tasks (separated). It is not
+separated from the other six-wavelength integer sets, which have much larger seed variance. Near the training
+length (128&ndash;256), standard RoPE is as good or better. ALiBi [4] reaches .999 on both tasks at 4× in the earlier
+experiments, so this is a comparison within rotary encodings.</div>
+<table>
+<thead><tr><th>text loss (nats)</th><th>RoPE</th><th>Resonance</th><th>geo6 int</th><th>integer set</th><th>divisors</th><th>random int</th><th>NoPE</th></tr></thead>
+<tbody>
+<tr><td>positions 0&ndash;63</td><td>1.522</td><td>1.519</td><td>1.516</td><td>1.530</td><td>1.528</td><td>1.524</td><td>1.911</td></tr>
+<tr><td>positions 64&ndash;127</td><td class="best">1.942</td><td>1.948</td><td>3.148</td><td>2.624</td><td>2.647</td><td>3.485</td><td>2.515</td></tr>
+<tr><td>positions 256&ndash;511</td><td>4.541±.190</td><td>4.620±.210</td><td>4.592±.151</td><td>4.137±.042</td><td>3.982±.375</td><td>4.596±.179</td><td class="best">2.910±.053</td></tr>
+</tbody></table>
+<div class="cap">Table 3. Character-level next-token loss on a public-domain text (Newton's <i>Opticks</i>), 3 seeds,
+3,000 steps, trained at length 64. Far from the training length, the two divisor-rich sets have the lowest loss among
+rotary variants, but NoPE [8] is far better than all of them. No rotary variant extrapolates usefully on text at
+this scale.</div>
+
+<h2>5&nbsp;&nbsp;Result 3: integer clocks plus a lap-count distance</h2>
+<p>Task gated_copy_off: the label at absolute position n is the token 7 back if (n mod c) &lt; c/2, otherwise the token 3 back.
+It needs absolute phase and relative lookup together. Training rows start at a random absolute offset in
+[0, 108], as in randomized positional encodings [9]; evaluation starts at 0. Input features are the six integer clocks
+(sin/cos). Attention adds either an ALiBi bias, &minus;s·d, or a lap-count staircase, &minus;s·P·⌊d/P⌋, with one lap
+period P per head.</p>
+<table>
+<thead><tr><th>accuracy at 512 (8×)</th><th>ALiBi</th><th>non-integer clocks + ALiBi</th><th>integer clocks + ALiBi</th><th>random-int clocks + ALiBi</th><th>divisor clocks + ALiBi</th><th>integer clocks + lap</th></tr></thead>
+<tbody>
+<tr><td>cycle c = 28</td><td>.432±.010</td><td>.551±.023</td><td>.881±.021</td><td>.353±.027</td><td>.508±.067</td><td class="best">.908±.021</td></tr>
+<tr><td>cycle c = 22</td><td>.426±.011</td><td>.500±.005</td><td>.727±.014</td><td>.384±.058</td><td>.476±.127</td><td class="best">.804±.020</td></tr>
+<tr><td>cycle c = 20</td><td>.428±.015</td><td>.590±.004</td><td>.533±.024</td><td>.492±.221</td><td>.598±.177</td><td>.578±.001</td></tr>
+</tbody></table>
+<div class="cap">Table 4. Five seeds. Clocks without a distance bias reach .529 at c = 28. Without random start offsets,
+the lap hybrid scores .29 at 4× (earlier experiment 9), so the offsets are essential.</div>
+<p>The lap-count distance beats plain ALiBi distance on all three cycles (separated at 512). The integer period set
+beats random integer sets on c = 28 and c = 22. The pre-registered explanation (the hybrid needs a clock whose
+period is a multiple of c) predicted success at c = 20, since 20 divides 60, and failure at c = 22. The outcome was
+the reverse, so the explanation is wrong, and why some cycles work remains open. Cycle 28 belongs to the period set.
+This is why the c = 20 and c = 22 controls were added before their results were seen.</p>
+
+<h2>6&nbsp;&nbsp;Negative results</h2>
+<ul>
+<li>No encoding tested, additive or rotary, extrapolates a pure absolute-phase rule (a square wave of period 84) beyond
+the positions covered in training. Additive clocks are perfect through position 171 and fall to about .6 by 512.</li>
+<li>Rotary wavelengths do not carry absolute phase: every rotary variant is at the base rate on that task.</li>
+<li>Binary constraint features derived from the companion number theory did not help on copy tasks (.49 at 4×, the same as
+random bits).</li>
+<li>Of 23 pre-registered predictions in the final round, 14 held. All misses are listed in the repository's
+<code>RESULTS.md</code>.</li>
+</ul>
+
+<h2>7&nbsp;&nbsp;Limitations</h2>
+<p>All models have about 100k parameters and 2 layers. Most tasks are synthetic and were designed to need periodic
+structure. The text experiment is one small corpus with 3 seeds. Compute was a single desktop CPU. Several effects
+are within-family comparisons, and stronger baselines (ALiBi on copy tasks, NoPE on text) win. Whether any effect
+holds in language models of realistic size is untested. The most direct next test is the integer rotary set and
+the lap-count bias in a 10&ndash;100M-parameter language model on long-context text.</p>
+
+<h2>8&nbsp;&nbsp;AI assistance</h2>
+<p>Anthropic's Claude wrote most of the code, all pre-registered predictions (at the author's request, before each
+run), the analysis and this text. Claude Sonnet was used for experiments 1&ndash;10 and Claude Opus for experiments 11&ndash;13. The
+number-theoretic constructions, the period set, the orbit coordinate and the direction of the work are the author's.
+Independent replication is invited; the code runs on a laptop.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>J. Su, Y. Lu, S. Pan, A. Murtadha, B. Wen, Y. Liu. RoFormer: Enhanced transformer with rotary position embedding. arXiv:2104.09864, 2021.</li>
+<li>S. Wang, I. Kobyzev, P. Lu, M. Rezagholizadeh, B. Liu. Resonance RoPE: Improving context length generalization of large language models. Findings of ACL, 2024. arXiv:2403.00071.</li>
+<li>F. Barbero, A. Vitvitskyi, C. Perivolaropoulos, R. Pascanu, P. Veličković. Round and round we go! What makes rotary positional encodings useful? ICLR, 2025. arXiv:2410.06205.</li>
+<li>O. Press, N. A. Smith, M. Lewis. Train short, test long: Attention with linear biases enables input length extrapolation. ICLR, 2022. arXiv:2108.12409.</li>
+<li>A. Power, Y. Burda, H. Edwards, I. Babuschkin, V. Misra. Grokking: Generalization beyond overfitting on small algorithmic datasets. arXiv:2201.02177, 2022.</li>
+<li>N. Nanda, L. Chan, T. Lieberum, J. Smith, J. Steinhardt. Progress measures for grokking via mechanistic interpretability. ICLR, 2023. arXiv:2301.05217.</li>
+<li>B. Chughtai, L. Chan, N. Nanda. A toy model of universality: Reverse engineering how networks learn group operations. ICML, 2023. arXiv:2302.03025.</li>
+<li>A. Kazemnejad, I. Padhi, K. Natesan Ramamurthy, P. Das, S. Reddy. The impact of positional encoding on length generalization in transformers. NeurIPS, 2023. arXiv:2305.19466.</li>
+<li>A. Ruoss, G. Delétang, T. Genewein, J. Grau-Moya, R. Csordás, M. Bennani, S. Legg, J. Veness. Randomized positional encodings boost length generalization of transformers. ACL, 2023. arXiv:2305.16843.</li>
+</ol>
+</body>
+</html>

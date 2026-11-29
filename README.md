@@ -63,6 +63,8 @@ pre-registered explanation for which cycles work predicted the wrong pattern, so
 
 ## Full record
 
+- paper/integer-period-position-encodings.pdf: a 4-page write-up of the results (source: paper/paper.html).
+
 - `RESULTS.md`: every table for experiments 11–13, each prediction marked hit or miss, and the deviations from plan.
 - `preregistration/`: the prediction files, dated. Experiments 2–10 (`predictions_N_template.md`) were planned with
   Claude Sonnet. Experiments 11–13 (`predictions_11_12_13.md`) were planned with Claude Opus; its addenda A and B
