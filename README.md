@@ -1,5 +1,7 @@
 # Integer-period position encodings: pre-registered small-scale benchmarks
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639102.svg)](https://doi.org/10.5281/zenodo.24639102)
+
 **Thomas Michael Chilzer Jr.**, independent researcher · tchilzer2@gmail.com · November 2026 · not peer reviewed
 
 This repository tests one idea from a piece of elementary number theory

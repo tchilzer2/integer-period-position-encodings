@@ -9,6 +9,7 @@ authors:
     email: tchilzer2@gmail.com
 date-released: 2026-11-28
 version: 1.0.0
+doi: 10.5281/zenodo.24639102
 license: MIT
 repository-code: "https://github.com/tchilzer2/integer-period-position-encodings"
 keywords:
