@@ -56,9 +56,9 @@ beat NoPE or ALiBi, and alibi_lap ties with ALiBi on text. Being wrong in either
 laptop.
 
 **Suggested run.** Generalize `pe_exp11b.py`'s `CYCLES` to every cycle from 12 to 40. Run clock_alibi and
-clock_lap with 5 seeds, `--steps 2000 --offset-max 108`, and test at 512. Then repeat the failing cycles with
-`--offset-max` 216 and 432, to see whether phase coverage during training, rather than period arithmetic,
-decides success. Plot accuracy at 512 against the cycle, and mark which cycles divide a clock period or the lcm of
+clock_lap with 5 seeds, `--steps 2000 --offset-max 108`, and test at 512. (If you vary `--offset-max`, also
+raise the test length so that it stays well beyond the largest training position; otherwise the test is
+in-range and shows nothing about extrapolation.) Plot accuracy at 512 against the cycle, and mark which cycles divide a clock period or the lcm of
 pairs of clock periods.
 
 ---
